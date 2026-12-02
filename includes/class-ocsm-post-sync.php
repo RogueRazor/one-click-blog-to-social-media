@@ -159,14 +159,16 @@ class OCSM_Post_Sync {
 			'hashtags'      => self::build_hashtags( $post_id, $settings ),
 		);
 
+		$featured_id = (int) get_post_thumbnail_id( $post_id );
 		OCSM_Logger::log( array(
 			'post_id' => $post_id,
 			'title'   => get_the_title( $post_id ),
 			'status'  => 'info',
 			'message' => sprintf(
-				__( 'Collected %d image(s) and %d video(s) for cross-posting.', 'one-click-blog-to-social-media' ),
+				__( 'Collected %d image(s) and %d video(s) for cross-posting. Featured image ID: %d.', 'one-click-blog-to-social-media' ),
 				count( (array) $payload['image_urls'] ),
-				count( (array) $payload['video_urls'] )
+				count( (array) $payload['video_urls'] ),
+				$featured_id
 			),
 		) );
 
